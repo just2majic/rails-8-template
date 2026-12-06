@@ -1,0 +1,63 @@
+<div class="card">
+  <header>
+    <h1>
+      List of all reviews
+    </h1>
+  </header>
+
+  <ul>
+    <% @list_of_reviews.each do |a_review| %>
+      <li>
+        <a href="/reviews/<%= a_review.id %>">
+          Review #<%= a_review.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</div>
+
+<div class="card">
+  <header>
+    <h2>
+      Add a new review
+    </h2>
+  </header>
+
+  <form action="/insert_review" method="post">
+    <div>
+      <label for="body_field">
+        Body
+      </label>
+
+      <textarea id="body_field" name="body_param" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label for="rating_field">
+        Rating
+      </label>
+
+      <input type="number" id="rating_field" name="rating_param">
+    </div>
+
+    <div>
+      <label for="user_id_field">
+        User
+      </label>
+
+      <input type="number" id="user_id_field" name="user_id_param">
+    </div>
+
+    <div>
+      <label for="venue_id_field">
+        Venue
+      </label>
+
+      <input type="number" id="venue_id_field" name="venue_id_param">
+    </div>
+
+    <button type="submit">
+      Create review
+    </button>
+  </form>
+</div>
