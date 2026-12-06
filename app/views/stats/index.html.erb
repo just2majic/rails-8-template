@@ -1,0 +1,13 @@
+<h1>Stats</h1>
+
+<h2>Reviews by rating</h2>
+<%= pie_chart(@reviews_by_rating) %>
+
+<h2>Reviews per venue</h2>
+<%= column_chart(@reviews_per_venue, ytitle: "Reviews") %>
+
+<h2>Reviews per day</h2>
+<%= line_chart(@reviews_per_day, title: "Reviews per day, last 30 days", xtitle: "Date", ytitle: "Reviews", download: true) %>
+
+<h2>Sign-ups per week</h2>
+<%= column_chart(@signups_per_week, xtitle: "Week", ytitle: "New users") %>

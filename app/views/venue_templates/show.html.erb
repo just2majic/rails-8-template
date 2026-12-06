@@ -123,3 +123,11 @@
     </button>
   </form>
 </div>
+
+<div class="card">
+  <header>
+    <h2>Reviews per day</h2>
+  </header>
+
+  <%= line_chart(@reviews_per_day, xtitle: "Date", ytitle: "Reviews") %>
+</div>

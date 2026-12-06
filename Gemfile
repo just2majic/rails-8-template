@@ -23,6 +23,8 @@ gem "tsort" # Required for Ruby 4.0+ (moving out of default gems)
 gem "devise" # User authentication
 gem "faker" # Realistic fake data for sample_data
 gem "csv" # Read and write CSV files (no longer in Ruby's standard library)
+gem "chartkick" # Charts from Ruby data
+gem "groupdate" # group_by_day, group_by_week, etc.
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude" # Ruby debugger

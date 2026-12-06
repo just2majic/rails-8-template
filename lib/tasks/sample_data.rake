@@ -15,6 +15,7 @@ task({ sample_data: :environment }) do
     user.username = username
     user.email = "#{username}@example.com"
     user.password = "appdev"
+    user.created_at = Faker::Time.backward(days: 90)
     user.save
   end
 
@@ -25,6 +26,7 @@ task({ sample_data: :environment }) do
     user.username = username
     user.email = "#{username}@example.com"
     user.password = "appdev"
+    user.created_at = Faker::Time.backward(days: 90)
     user.save
   end
 
@@ -66,6 +68,7 @@ task({ sample_data: :environment }) do
     review.venue_id = venue.id
     review.rating = row["rating"]
     review.body = row["body"]
+    review.created_at = Faker::Time.backward(days: 30)
     review.save
   end
 
@@ -75,6 +78,7 @@ task({ sample_data: :environment }) do
     review.venue_id = venues.sample.id
     review.rating = rand(1..5)
     review.body = Faker::Restaurant.review
+    review.created_at = Faker::Time.backward(days: 30)
     review.save
   end
 

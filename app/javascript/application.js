@@ -8,3 +8,6 @@ import("dev_toolbar").catch(() => {})
 
 // Change to true to enable Turbo Drive
 Turbo.session.drive = false
+
+import "chartkick"
+import "Chart.bundle"

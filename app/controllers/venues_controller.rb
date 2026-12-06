@@ -14,6 +14,8 @@ class VenuesController < ApplicationController
 
     @the_venue = matching_venues.at(0)
 
+    @reviews_per_day = @the_venue.reviews.group_by_day(:created_at).count
+
     render({ :template => "venue_templates/show" })
   end
 
