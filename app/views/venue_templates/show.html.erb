@@ -35,6 +35,13 @@
     </dd>
 
     <dt>
+      Description
+    </dt>
+    <dd>
+      <%= @the_venue.description %>
+    </dd>
+
+    <dt>
       Latitude
     </dt>
     <dd>
@@ -100,6 +107,14 @@
       </label>
 
       <input type="text" id="category_field" name="category_param" value="<%= @the_venue.category %>">
+    </div>
+
+    <div>
+      <label for="description_field">
+        Description
+      </label>
+
+      <%= rich_textarea_tag("description_param", @the_venue.description, id: "description_field") %>
     </div>
 
     <div>

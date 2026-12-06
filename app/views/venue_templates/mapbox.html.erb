@@ -54,6 +54,14 @@
       <input type="text" id="category_field" name="category_param">
     </div>
 
+    <div>
+      <label for="description_field">
+        Description
+      </label>
+
+      <%= rich_textarea_tag("description_param", nil, id: "description_field") %>
+    </div>
+
     <input type="hidden" id="latitude_field" name="latitude_param">
     <input type="hidden" id="longitude_field" name="longitude_param">
 

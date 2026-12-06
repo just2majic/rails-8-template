@@ -84,6 +84,7 @@ class VenuesController < ApplicationController
     the_venue.name = params.fetch("name_param")
     the_venue.address = params.fetch("address_param")
     the_venue.category = params.fetch("category_param")
+    the_venue.description = params.fetch("description_param", "")
     the_venue.latitude = params.fetch("latitude_param")
     the_venue.longitude = params.fetch("longitude_param")
 
@@ -120,6 +121,7 @@ class VenuesController < ApplicationController
     the_venue.name = params.fetch("name_param")
     the_venue.address = params.fetch("address_param")
     the_venue.category = params.fetch("category_param")
+    the_venue.description = params.fetch("description_param", "")
     the_venue.latitude = params.fetch("latitude_param")
     the_venue.longitude = params.fetch("longitude_param")
 

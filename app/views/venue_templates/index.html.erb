@@ -15,6 +15,10 @@
         <a href="/venues/<%= a_venue.id %>">
           <%= a_venue.name %>
         </a>
+        <% if a_venue.description.present? %>
+          <br>
+          <small><%= truncate(a_venue.description.to_plain_text, length: 100) %></small>
+        <% end %>
       </li>
     <% end %>
   </ul>
@@ -62,6 +66,14 @@
       </label>
 
       <input type="text" id="category_field" name="category_param">
+    </div>
+
+    <div>
+      <label for="description_field">
+        Description
+      </label>
+
+      <%= rich_textarea_tag("description_param", nil, id: "description_field") %>
     </div>
 
     <input type="hidden" id="latitude_field" name="latitude_param">

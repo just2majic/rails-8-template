@@ -12,3 +12,11 @@ Turbo.session.drive = false
 import "chartkick"
 import "Chart.bundle"
 import "mapkick/bundle"
+
+import * as Lexxy from "lexxy"
+
+Lexxy.configure({
+  default: {
+    attachments: false
+  }
+})

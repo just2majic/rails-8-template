@@ -14,6 +14,8 @@
 class Venue < ApplicationRecord
   has_many :reviews, dependent: :destroy
 
+  has_rich_text(:description)
+
   validates :name, presence: true
   validates :address, presence: true
 end

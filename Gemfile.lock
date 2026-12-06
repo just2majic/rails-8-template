@@ -201,6 +201,8 @@ GEM
       kaminari-core (= 1.2.2)
     kaminari-core (1.2.2)
     language_server-protocol (3.17.0.6)
+    lexxy (1.0.4)
+      railties (>= 8.0.2)
     lint_roller (1.1.0)
     llhttp (0.6.2)
     logger (1.7.0)
@@ -532,6 +534,7 @@ DEPENDENCIES
   htmlbeautifier
   http
   importmap-rails
+  lexxy
   mapkick-rb
   pg (~> 1.6)
   propshaft
