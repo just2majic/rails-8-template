@@ -13,7 +13,12 @@ task({ sample_data: :environment }) do
   usernames.each do |username|
     user = User.new
     user.username = username
-    user.email = "#{username}@example.com"
+    # alice gets your own address (MY_EMAIL in .env) so Resend's test mode can deliver to her
+    if username == "alice"
+      user.email = ENV.fetch("MY_EMAIL", "alice@example.com")
+    else
+      user.email = "#{username}@example.com"
+    end
     user.password = "appdev"
     user.created_at = Faker::Time.backward(days: 90)
     user.save

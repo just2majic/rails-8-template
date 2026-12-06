@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  root({ :controller => "venues", :action => "index" })
+
   # Routes for the Review resource:
 
   # CREATE

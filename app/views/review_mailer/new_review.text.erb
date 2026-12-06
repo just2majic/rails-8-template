@@ -1,0 +1,7 @@
+Hi <%= @reviewer.username %>,
+
+Thanks for reviewing <%= @venue.name %>. Here's what you posted (<%= @review.rating %> out of 5):
+
+<%= @review.body %>
+
+See the venue: <%= root_url %>venues/<%= @venue.id %>

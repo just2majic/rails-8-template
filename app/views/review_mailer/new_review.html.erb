@@ -1,0 +1,15 @@
+<p>
+  Hi <%= @reviewer.username %>,
+</p>
+
+<p>
+  Thanks for reviewing <%= @venue.name %>. Here's what you posted (<%= @review.rating %> out of 5):
+</p>
+
+<blockquote>
+  <%= @review.body %>
+</blockquote>
+
+<p>
+  <a href="<%= root_url %>venues/<%= @venue.id %>">See the venue</a>
+</p>

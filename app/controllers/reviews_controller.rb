@@ -40,6 +40,9 @@ class ReviewsController < ApplicationController
 
     if the_review.valid?
       the_review.save
+
+      ReviewMailer.with(review: the_review).new_review.deliver_later
+
       redirect_to("/reviews", { :notice => "Review created successfully." })
     else
       redirect_to("/reviews", { :alert => the_review.errors.full_messages.to_sentence })

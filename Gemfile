@@ -27,6 +27,7 @@ gem "chartkick" # Charts from Ruby data
 gem "groupdate" # group_by_day, group_by_week, etc.
 gem "mapkick-rb" # Mapbox maps from Ruby data
 gem "lexxy" # Rich text editor for Action Text
+gem "resend" # Send email through Resend
 
 group :development, :test do
   gem "debug", platforms: %i[mri windows], require: "debug/prelude" # Ruby debugger
