@@ -30,24 +30,13 @@ task({ sample_data: :environment }) do
 
   puts "There are now #{User.count} rows in the users table."
 
-  venues = [
-    { name: "The Art Institute of Chicago", address: "111 S Michigan Ave, Chicago, IL 60603", category: "Museum" },
-    { name: "Field Museum", address: "1400 S DuSable Lake Shore Dr, Chicago, IL 60605", category: "Museum" },
-    { name: "Wrigley Field", address: "1060 W Addison St, Chicago, IL 60613", category: "Stadium" },
-    { name: "Millennium Park", address: "201 E Randolph St, Chicago, IL 60602", category: "Park" },
-    { name: "Lincoln Park Zoo", address: "2001 N Clark St, Chicago, IL 60614", category: "Park" },
-    { name: "Navy Pier", address: "600 E Grand Ave, Chicago, IL 60611", category: "Attraction" },
-    { name: "Lou Malnati's Pizzeria", address: "439 N Wells St, Chicago, IL 60654", category: "Restaurant" },
-    { name: "Portillo's", address: "100 W Ontario St, Chicago, IL 60654", category: "Restaurant" },
-    { name: "The Green Mill", address: "4802 N Broadway, Chicago, IL 60640", category: "Bar" },
-    { name: "Intelligentsia Coffee", address: "53 E Randolph St, Chicago, IL 60601", category: "Cafe" }
-  ]
+  venues_csv_path = Rails.root.join("lib", "csvs", "venues.csv")
 
-  venues.each do |attributes|
+  CSV.foreach(venues_csv_path, headers: true) do |row|
     venue = Venue.new
-    venue.name = attributes.fetch(:name)
-    venue.address = attributes.fetch(:address)
-    venue.category = attributes.fetch(:category)
+    venue.name = row["name"]
+    venue.address = row["address"]
+    venue.category = row["category"]
     venue.save
   end
 
@@ -56,23 +45,29 @@ task({ sample_data: :environment }) do
   users = User.order(:id)
   venues = Venue.order(:id)
 
-  alice = User.find_by(username: "alice")
-  bob = User.find_by(username: "bob")
-  art_institute = Venue.find_by(name: "The Art Institute of Chicago")
+  reviews_csv_path = Rails.root.join("lib", "csvs", "reviews.csv")
 
-  review = Review.new
-  review.user_id = alice.id
-  review.venue_id = art_institute.id
-  review.rating = 5
-  review.body = "The Impressionist galleries alone are worth the trip."
-  review.save
+  CSV.foreach(reviews_csv_path, headers: true) do |row|
+    user = User.find_by(username: row["user"])
+    venue = Venue.find_by(name: row["venue"])
 
-  review = Review.new
-  review.user_id = bob.id
-  review.venue_id = art_institute.id
-  review.rating = 2
-  review.body = "Too crowded on a Saturday afternoon."
-  review.save
+    if user.nil?
+      puts "Skipping #{row["body"].inspect}: no user named #{row["user"]}"
+      next
+    end
+
+    if venue.nil?
+      puts "Skipping #{row["body"].inspect}: no venue named #{row["venue"]}"
+      next
+    end
+
+    review = Review.new
+    review.user_id = user.id
+    review.venue_id = venue.id
+    review.rating = row["rating"]
+    review.body = row["body"]
+    review.save
+  end
 
   60.times do
     review = Review.new

@@ -1,0 +1,9 @@
+user,venue,rating,body
+alice,The Art Institute of Chicago,5,The Impressionist galleries alone are worth the trip.
+bob,The Art Institute of Chicago,2,"Too crowded on a Saturday afternoon, sadly."
+carol,Wrigley Field,5,"Day game, bleacher seats, perfect weather."
+dave,Lou Malnati's Pizzeria,4,"Butter crust is the real deal. Expect a wait, though."
+eve,The Green Mill,5,Live jazz in a room that hasn't changed since the 1920s.
+alice,Intelligentsia Coffee,4,Great pour-over and a good spot to read.
+bob,Portillo's,3,"Chocolate cake shake: yes. Hot dog: fine."
+carol,Shedd Aquarium,5,This venue is not in our venues table.

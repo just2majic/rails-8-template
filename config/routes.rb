@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   # READ
   get("/reviews", { :controller => "reviews", :action => "index" })
 
+  get("/export_reviews", { :controller => "reviews", :action => "export" })
+
   get("/reviews/:path_id", { :controller => "reviews", :action => "show" })
 
   # UPDATE

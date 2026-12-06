@@ -514,6 +514,7 @@ DEPENDENCIES
   bootsnap
   capybara
   cgi
+  csv
   debug
   dev_toolbar (~> 3.0.0)
   devise

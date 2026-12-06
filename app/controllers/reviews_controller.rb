@@ -7,6 +7,20 @@ class ReviewsController < ApplicationController
     render({ :template => "review_templates/index" })
   end
 
+  def export
+    reviews = Review.order(:id)
+
+    csv_text = CSV.generate do |csv|
+      csv << ["id", "user", "venue", "rating", "body", "created_at"]
+
+      reviews.each do |review|
+        csv << [review.id, review.user.username, review.venue.name, review.rating, review.body, review.created_at]
+      end
+    end
+
+    send_data(csv_text, { :filename => "reviews.csv", :type => "text/csv" })
+  end
+
   def show
     the_id = params.fetch("path_id")
 
