@@ -8,6 +8,8 @@ namespace :import do
       venue.name = row["name"]
       venue.address = row["address"]
       venue.category = row["category"]
+      venue.latitude = row["latitude"]
+      venue.longitude = row["longitude"]
       venue.save
     end
 

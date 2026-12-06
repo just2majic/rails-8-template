@@ -5,15 +5,31 @@
     </h1>
   </header>
 
+  <div data-controller="google-map"
+       data-google-map-markers-value="<%= @markers.to_json %>"
+       style="height: 400px;"></div>
+
   <ul>
     <% @list_of_venues.each do |a_venue| %>
       <li>
         <a href="/venues/<%= a_venue.id %>">
-          Venue #<%= a_venue.id %>
+          <%= a_venue.name %>
         </a>
       </li>
     <% end %>
   </ul>
+</div>
+
+<div class="card" data-controller="place-search">
+  <header>
+    <h2>
+      Find a place
+    </h2>
+  </header>
+
+  <div id="search_box_container"></div>
+
+  <div id="minimap" style="height: 300px;"></div>
 </div>
 
 <div class="card">
@@ -48,21 +64,8 @@
       <input type="text" id="category_field" name="category_param">
     </div>
 
-    <div>
-      <label for="latitude_field">
-        Latitude
-      </label>
-
-      <input type="text" id="latitude_field" name="latitude_param">
-    </div>
-
-    <div>
-      <label for="longitude_field">
-        Longitude
-      </label>
-
-      <input type="text" id="longitude_field" name="longitude_param">
-    </div>
+    <input type="hidden" id="latitude_field" name="latitude_param">
+    <input type="hidden" id="longitude_field" name="longitude_param">
 
     <button type="submit">
       Create venue

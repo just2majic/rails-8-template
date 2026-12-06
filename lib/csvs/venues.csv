@@ -1,11 +1,11 @@
-name,address,category
-The Art Institute of Chicago,"111 S Michigan Ave, Chicago, IL 60603",Museum
-Field Museum,"1400 S DuSable Lake Shore Dr, Chicago, IL 60605",Museum
-Wrigley Field,"1060 W Addison St, Chicago, IL 60613",Stadium
-Millennium Park,"201 E Randolph St, Chicago, IL 60602",Park
-Lincoln Park Zoo,"2001 N Clark St, Chicago, IL 60614",Park
-Navy Pier,"600 E Grand Ave, Chicago, IL 60611",Attraction
-Lou Malnati's Pizzeria,"439 N Wells St, Chicago, IL 60654",Restaurant
-Portillo's,"100 W Ontario St, Chicago, IL 60654",Restaurant
-The Green Mill,"4802 N Broadway, Chicago, IL 60640",Bar
-Intelligentsia Coffee,"53 E Randolph St, Chicago, IL 60601",Cafe
+name,address,category,latitude,longitude
+The Art Institute of Chicago,"111 S Michigan Ave, Chicago, IL 60603",Museum,41.879542,-87.62391
+Field Museum,"1400 S DuSable Lake Shore Dr, Chicago, IL 60605",Museum,41.866217,-87.616985
+Wrigley Field,"1060 W Addison St, Chicago, IL 60613",Stadium,41.948181,-87.655955
+Millennium Park,"201 E Randolph St, Chicago, IL 60602",Park,41.8825,-87.623342
+Lincoln Park Zoo,"2001 N Clark St, Chicago, IL 60614",Park,41.918776,-87.635446
+Navy Pier,"600 E Grand Ave, Chicago, IL 60611",Attraction,41.891641,-87.60744
+Lou Malnati's Pizzeria,"439 N Wells St, Chicago, IL 60654",Restaurant,41.890359,-87.633708
+Portillo's,"100 W Ontario St, Chicago, IL 60654",Restaurant,41.893523,-87.631517
+The Green Mill,"4802 N Broadway, Chicago, IL 60640",Bar,41.969196,-87.659986
+Intelligentsia Coffee,"53 E Randolph St, Chicago, IL 60601",Cafe,41.884295,-87.625772

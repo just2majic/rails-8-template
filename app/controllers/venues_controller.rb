@@ -4,6 +4,21 @@ class VenuesController < ApplicationController
 
     @list_of_venues = matching_venues.order({ :created_at => :desc })
 
+    @markers = []
+
+    @list_of_venues.each do |a_venue|
+      if a_venue.latitude.present? && a_venue.longitude.present?
+        marker = {
+          :lat => a_venue.latitude,
+          :lng => a_venue.longitude,
+          :title => a_venue.name,
+          :tooltip => "<a href='/venues/#{a_venue.id}'>#{ERB::Util.html_escape(a_venue.name)}</a><br>#{ERB::Util.html_escape(a_venue.address)}"
+        }
+
+        @markers.push(marker)
+      end
+    end
+
     render({ :template => "venue_templates/index" })
   end
 
@@ -26,6 +41,24 @@ class VenuesController < ApplicationController
     the_venue.category = params.fetch("category_param")
     the_venue.latitude = params.fetch("latitude_param")
     the_venue.longitude = params.fetch("longitude_param")
+
+    # The place search panel fills in the coordinates. If the user typed an
+    # address without picking a search result, look the coordinates up.
+    if the_venue.latitude.blank? && the_venue.address.present?
+      url = "https://maps.googleapis.com/maps/api/geocode/json?address=#{CGI.escape(the_venue.address)}&key=#{ENV.fetch("GOOGLE_MAPS_API_KEY")}"
+
+      raw_response = HTTP.get(url)
+      parsed_data = JSON.parse(raw_response)
+
+      first_match = parsed_data.fetch("results").at(0)
+
+      if first_match.present?
+        location = first_match.fetch("geometry").fetch("location")
+
+        the_venue.latitude = location.fetch("lat")
+        the_venue.longitude = location.fetch("lng")
+      end
+    end
 
     if the_venue.valid?
       the_venue.save
