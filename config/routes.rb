@@ -28,6 +28,8 @@ Rails.application.routes.draw do
   # READ
   get("/venues", { :controller => "venues", :action => "index" })
 
+  get("/venues_mapbox", { :controller => "venues", :action => "mapbox" })
+
   get("/venues/:path_id", { :controller => "venues", :action => "show" })
 
   # UPDATE

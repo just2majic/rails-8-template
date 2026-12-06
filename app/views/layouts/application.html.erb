@@ -27,6 +27,15 @@
       });
     </script>
 
+    <%# Mapbox: the public token for the browser, Mapbox GL JS, Search JS, and the directions plugin %>
+    <meta name="mapbox_access_token" content="<%= ENV.fetch("MAPBOX_ACCESS_TOKEN") %>">
+
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.21.0/mapbox-gl.js"></script>
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.21.0/mapbox-gl.css">
+    <script id="search-js" defer src="https://api.mapbox.com/search-js/v1.6.0/web.js"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.3.1/mapbox-gl-directions.js"></script>
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-directions/v4.3.1/mapbox-gl-directions.css">
+
     <%= javascript_importmap_tags %>
   </head>
 

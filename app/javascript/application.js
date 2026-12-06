@@ -11,3 +11,4 @@ Turbo.session.drive = false
 
 import "chartkick"
 import "Chart.bundle"
+import "mapkick/bundle"

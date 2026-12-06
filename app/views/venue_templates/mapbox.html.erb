@@ -1,0 +1,76 @@
+<div class="card">
+  <header>
+    <h1>
+      Venues on Mapbox
+    </h1>
+
+    <a href="/venues">See the Google Maps version</a>
+  </header>
+
+  <%= js_map(@points_for_map, tooltips: { hover: false, html: true }, controls: true, height: "400px") %>
+</div>
+
+<div class="card" data-controller="mapbox-place-search">
+  <header>
+    <h2>
+      Find a place
+    </h2>
+  </header>
+
+  <div id="search_box_container"></div>
+
+  <div id="minimap" style="height: 300px;"></div>
+</div>
+
+<div class="card">
+  <header>
+    <h2>
+      Add a new venue
+    </h2>
+  </header>
+
+  <form action="/insert_venue" method="post">
+    <div>
+      <label for="name_field">
+        Name
+      </label>
+
+      <input type="text" id="name_field" name="name_param">
+    </div>
+
+    <div>
+      <label for="address_field">
+        Address
+      </label>
+
+      <input type="text" id="address_field" name="address_param">
+    </div>
+
+    <div>
+      <label for="category_field">
+        Category
+      </label>
+
+      <input type="text" id="category_field" name="category_param">
+    </div>
+
+    <input type="hidden" id="latitude_field" name="latitude_param">
+    <input type="hidden" id="longitude_field" name="longitude_param">
+
+    <button type="submit">
+      Create venue
+    </button>
+  </form>
+</div>
+
+<div class="card">
+  <header>
+    <h2>
+      Directions
+    </h2>
+  </header>
+
+  <div data-controller="directions-map">
+    <div id="directions_map" style="height: 500px;"></div>
+  </div>
+</div>

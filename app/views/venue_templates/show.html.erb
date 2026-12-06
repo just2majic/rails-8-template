@@ -131,3 +131,23 @@
 
   <%= line_chart(@reviews_per_day, xtitle: "Date", ytitle: "Reviews") %>
 </div>
+
+<div class="card">
+  <header>
+    <h2>Map</h2>
+  </header>
+
+  <%= js_map(@points_for_map, tooltips: { hover: false, html: true }, controls: true, zoom: 14, height: "300px") %>
+
+  <% if @miles.present? %>
+    <h3>Driving from <%= @origin.name %></h3>
+
+    <p><%= @miles %> miles, about <%= @minutes %> minutes</p>
+
+    <ol>
+      <% @steps.each do |instruction| %>
+        <li><%= instruction %></li>
+      <% end %>
+    </ol>
+  <% end %>
+</div>

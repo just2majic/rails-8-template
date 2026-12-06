@@ -12,3 +12,4 @@ pin "dev_toolbar/toolbar", to: "dev_toolbar/toolbar.js"
 
 pin "chartkick", to: "chartkick.js"
 pin "Chart.bundle", to: "Chart.bundle.js"
+pin "mapkick/bundle", to: "mapkick.bundle.js"
